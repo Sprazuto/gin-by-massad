@@ -193,6 +193,11 @@ func main() {
 		v1.GET("/error-logs", TokenAuthMiddleware(), app.ErrorLogs)
 	}
 
+	/*** START HEALTH CHECK (public, for NMS monitoring) ***/
+	appController := new(controllers.AppController)
+	r.GET("/health", appController.Health)
+	r.HEAD("/health", appController.Health)
+
 	r.LoadHTMLGlob("./public/html/*")
 
 	r.Static("/public", "./public")
